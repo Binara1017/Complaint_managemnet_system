@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="auth-form main-card">
+        <h2>Customer Login</h2>
+        <p class="subtitle">Please enter your credentials to login.</p>
+        
+        <form id="loginForm">
+            <div class="input-field">
+                <label for="email"><b>Email Address:</b></label>
+                <input type="email" id="email" placeholder="Enter Email" required>
+            </div>
+            
+            <div class="input-field">
+                <label for="password"><b>Password:</b></label>
+                <input type="password" id="password" placeholder="Enter Password" required>
+            </div>
+            
+            <button type="submit" class="login-btn">Login</button>
+        </form>
+
+        <div class="footer-links">
+            <p>Don't have an account? <a href="customer-register.html" class="link-highlight">Register here</a>.</p>
+            <p class="admin-notice">Are you an Admin? <a href="admin-login.html" class="link-admin">Admin Login here</a>.</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+
+            
+            const inputEmail = document.getElementById('email').value;
+            const inputPassword = document.getElementById('password').value;
+
+            
+            const storedUserData = localStorage.getItem('registeredUser');
+
+            //  register 
+            if (!storedUserData) {
+                alert('No registered customer found! Please register first.');
+                window.location.href = 'customer-register.html';
+                return;
+            }
+
+          
+            const registeredUser = JSON.parse(storedUserData);
+
+          
+            if (inputEmail === registeredUser.email && inputPassword === registeredUser.password) {
+                
+               
+                alert('Login Successful! Welcome, ' + registeredUser.fullName);
+                window.location.href = 'customer-dashboard.html';
+                
+            } else {
+            
+                alert('Invalid Email or Password! Please try again.');
+            }
+        });
+    </script>
+
+</body>
+</html>

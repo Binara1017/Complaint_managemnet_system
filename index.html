@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - Complaint Portal</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f0f4f8; 
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .welcome-container {
+            text-align: center;
+            max-width: 680px;
+            width: 100%;
+            background: #ffffff;
+            padding: 50px 40px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .welcome-logo {
+            font-size: 52px;
+            margin-bottom: 12px;
+        }
+
+        .portal-title {
+            font-size: 32px;
+            color: #0f172a;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .portal-desc {
+            color: #475569;
+            font-size: 16px;
+            margin-bottom: 40px;
+        }
+    
+        .choice-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 550px) {
+            .choice-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+        }
+
+        .portal-card {
+            border-radius: 18px;
+            padding: 35px 24px;
+            text-decoration: none;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 2px solid transparent;
+        }
+
+        
+        .customer-card {
+            background-color: #eff6ff; 
+            border-color: #bfdbfe;
+        }
+
+        .customer-card:hover {
+            border-color: #3b82f6;
+            background-color: #ffffff;
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(59, 130, 246, 0.1);
+        }
+
+        .customer-card h4 {
+            color: #1d4ed8; 
+        }
+
+        
+        .admin-card {
+            background-color: #f8fafc; 
+            border-color: #e2e8f0;
+        }
+
+        .admin-card:hover {
+            border-color: #1e293b;
+            background-color: #ffffff;
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(30, 41, 59, 0.1);
+        }
+
+        .admin-card h4 {
+            color: #0f172a; 
+        }
+
+    
+        .card-icon {
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+
+        .portal-card h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .portal-card p {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="welcome-container">
+        <div class="welcome-logo">📢</div>
+        <h1 class="portal-title">Complaint Management Portal</h1>
+        <p class="portal-desc">Welcome! Please select your portal type to continue.</p>
+
+        <div class="choice-grid">
+            
+            <a href="customer-register.html" class="portal-card customer-card">
+                <div class="card-icon">👤</div>
+                <h4>Customer Portal</h4>
+                <p>Submit complaints and track status updates</p>
+            </a>
+
+           
+            <a href="admin-login.html" class="portal-card admin-card">
+                <div class="card-icon">🔐</div>
+                <h4>Admin Portal</h4>
+                <p>Manage complaints and update resolutions</p>
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

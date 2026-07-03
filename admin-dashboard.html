@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Control Panel</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .summary-box { 
+            font-size: 16px; 
+            font-weight: bold; 
+            color: #fff; 
+            border-radius: 12px; 
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .total { background-color: #34495e; }
+        .pending { background-color: #e74c3c; }
+        .progress { background-color: #f39c12; }
+        .resolved { background-color: #2ecc71; }
+        
+        .counter-num {
+            display: block;
+            font-size: 32px;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+        .detail-table {
+            width: 100%;
+            margin-bottom: 25px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #f8fafc;
+        }
+        .detail-table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .detail-table tr:last-child td {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h2>Admin Dashboard</h2>
+            <p class="welcome-text">Welcome, Administrator! Manage customer complaints and update statuses below. | <a href="admin-login.html" class="logout-btn">Logout</a></p>
+        </header>
+
+        <section class="table-section" style="margin-bottom: 30px;">
+            <h3>1. Complaint Summary</h3>
+            <div class="summary-grid">
+                <div class="summary-box total">Total<span id="countTotal" class="counter-num">0</span></div>
+                <div class="summary-box pending">Pending / New<span id="countNew" class="counter-num">0</span></div>
+                <div class="summary-box progress">In Progress<span id="countProgress" class="counter-num">0</span></div>
+                <div class="summary-box resolved">Resolved<span id="countResolved" class="counter-num">0</span></div>
+            </div>
+        </section>
+
+        <main class="dashboard-content" style="grid-template-columns: 1fr;">
+            <section class="table-section">
+                <h3>2. All Customer Complaints</h3>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTableBody">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="action-panel" class="form-section" style="display: none; margin-top: 30px;">
+                <h3>3. Complaint Detail & Action View</h3>
+                
+                <table class="detail-table">
+                    <tr><td width="200"><b>Selected ID:</b></td><td id="detId">-</td></tr>
+                    <tr><td><b>Product Name:</b></td><td id="detProduct">-</td></tr>
+                    <tr><td><b>Category:</b></td><td id="detCategory">-</td></tr>
+                    <tr><td><b>Description:</b></td><td id="detDesc">-</td></tr>
+                </table>
+
+                <form id="adminActionForm">
+                    <input type="hidden" id="currentSelectedId">
+
+                    <div class="form-group">
+                        <label for="updateStatus"><b>Update Status:</b></label>
+                        <select id="updateStatus">
+                            <option value="New">New</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Resolved">Resolved</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="updatePriority"><b>Change Priority:</b></label>
+                        <select id="updatePriority">
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adminRemarks"><b>Add Response/Remarks:</b></label>
+                        <textarea id="adminRemarks" rows="4" placeholder="Type your remarks here..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" style="width: auto; padding: 12px 24px;">Update Complaint Status</button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', loadAdminData);
+
+       
+        function loadAdminData() {
+            const complaintsList = JSON.parse(localStorage.getItem('allComplaints')) || [];
+            const tableBody = document.getElementById('adminTableBody');
+            tableBody.innerHTML = '';
+
+            let total = complaintsList.length;
+            let countNew = 0, countProgress = 0, countResolved = 0;
+
+            if(total === 0) {
+                tableBody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#999;">No complaints found in the system.</td></tr>`;
+            }
+
+            complaintsList.forEach(function(complaint, index) {
+                // Summary counts are being calculated.
+                if(complaint.status === 'New') countNew++;
+                if(complaint.status === 'In Progress') countProgress++;
+                if(complaint.status === 'Resolved') countResolved++;
+
+                let statusColor = '#e74c3c';
+                if (complaint.status === 'In Progress') statusColor = '#f39c12';
+                if (complaint.status === 'Resolved') statusColor = '#2ecc71';
+
+                
+                const row = `
+                    <tr>
+                        <td>${complaint.id}</td>
+                        <td>${complaint.product}</td>
+                        <td>${complaint.category}</td>
+                        <td>${complaint.priority}</td>
+                        <td><span style="color: ${statusColor}; font-weight: bold;">${complaint.status}</span></td>
+                        <td><a href="#action-panel" onclick="viewComplaint(${index})" style="color: #4f46e5; font-weight:600; text-decoration:none;">View & Manage</a></td>
+                    </tr>
+                `;
+                tableBody.innerHTML += row;
+            });
+
+            // Entering values ​​into Summary Boxes
+            document.getElementById('countTotal').innerText = total;
+            document.getElementById('countNew').innerText = countNew;
+            document.getElementById('countProgress').innerText = countProgress;
+            document.getElementById('countResolved').innerText = countResolved;
+        }
+        function viewComplaint(index) {
+            const complaintsList = JSON.parse(localStorage.getItem('allComplaints')) || [];
+            const selected = complaintsList[index];
+
+            document.getElementById('action-panel').style.display = 'block';
+
+            document.getElementById('detId').innerText = selected.id;
+            document.getElementById('detProduct').innerText = selected.product;
+            document.getElementById('detCategory').innerText = selected.category;
+            document.getElementById('detDesc').innerText = selected.description;
+            
+            document.getElementById('updateStatus').value = selected.status;
+            document.getElementById('updatePriority').value = selected.priority;
+            document.getElementById('adminRemarks').value = selected.remarks || '';
+            
+            // The index of the array is stored in a hidden field, so you can get it later.
+            document.getElementById('currentSelectedId').value = index;
+        }
+
+        // 3. Updating the details changed by the admin back to JSON
+        document.getElementById('adminActionForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const index = document.getElementById('currentSelectedId').value;
+            let complaintsList = JSON.parse(localStorage.getItem('allComplaints')) || [];
+
+            // The data in the relevant place in the array is updated with the data provided by the admin.
+            complaintsList[index].status = document.getElementById('updateStatus').value;
+            complaintsList[index].priority = document.getElementById('updatePriority').value;
+            complaintsList[index].remarks = document.getElementById('adminRemarks').value;
+
+            // The modified list is converted into a JSON String and placed in LocalStorage.
+            localStorage.setItem('allComplaints', JSON.stringify(complaintsList));
+
+            alert('Complaint status updated successfully!');
+            
+            
+            document.getElementById('action-panel').style.display = 'none';
+            loadAdminData();
+        });
+    </script>
+
+</body>
+</html>
